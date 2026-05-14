@@ -1,0 +1,970 @@
+\documentclass{beamer}
+
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[latin1]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{listings}
+\usepackage{xcolor,mathrsfs,url}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{ifthen}
+\usepackage{metricsbeamer} % using the metric beamer style
+\usepackage{epstopdf} %use eps now!
+\usepackage{thmtools}
+\usepackage{mathtools}
+%\usepackage{tikz}
+%\usetikzlibrary{shapes.geometric, arrows}
+%\usepackage{bbm} % for indicators
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pgfdeclareimage[height=5cm]{logobig}{Fig/LogoIRTG}
+\pgfdeclareimage[height=0.7cm]{logosmall}{Fig/logosmall}
+
+% use this number to modify the scaling of the headline on titlepage
+\def\titlescale{1.0}
+\def\authora{\textbf{Niels Wesselhöfft \\ Wolfgang K. Härdle}}
+\def\affa{} %wesselhn@hu-berlin.de
+\def\authorb{International Research Training Group 1792\\
+Ladislaus von Bortkiewicz Chair of Statistics \\
+Humboldt--Universität zu Berlin \\}
+\def\affb{}
+\def\authorc{http://irtg1792.hu-berlin.de\\
+http://lvb.wiwi.hu-berlin.de}%
+\def\affc{}
+%\def\linka{http://lvb.wiwi.hu-berlin.de}
+%\def\linkb{http://www.case.hu-berlin.de}
+%\def\linkc{http://irtg1792.hu-berlin.de}
+%\def\email{}	% Your email address
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\highlight}[1]{%
+  \colorbox{red!50}{$\displaystyle#1$}}
+\newcommand{\midbarnew}{}
+\newcommand{\subsec}[1]%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title[]{The Kelly Growth Criterion}
+
+\begin{document}
+\section{Motivation}\label{sec:motivation}
+
+\frame[plain]{% create the titleslide, layout controlled in metricsbeamer
+	\titlepage
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\frame{
+\frametitle{Portfolio choice}
+
+\begin{itemize}
+\item Playing Blackjack
+\end{itemize}
+
+\begin{figure}[!tbp]
+  \centering
+  \begin{minipage}[b]{0.3\textwidth}
+    \includegraphics[width=\textwidth]{Fig/Thorp}
+    \caption{'Ed' Thorp}
+  \end{minipage}
+  \hspace{1cm}
+  \begin{minipage}[b]{0.5\textwidth}
+    \includegraphics[width=\textwidth]{Fig/Kelly_Bernoulli_GUI}
+    \caption{Matlab GUI}
+  \end{minipage}
+\end{figure}
+
+
+% set page counter to one
+\clearpage
+\setcounter{page}{1}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\frame{
+\frametitle{Portfolio choice}
+
+\begin{itemize}
+\item Wealth for discrete returns $X_i\in\mathbb{R}^k$
+\begin{equation}
+W_n(f)=W_0\prod_{i=1}^n \left(1+\sum_{j=1}^k f_j X_{j,i}\right)
+\end{equation}
+\begin{itemize}
+  \item $W_0\in\mathbb{R}^+$ starting wealth
+  \item $k\in\mathbb{N}^+$ assets with index $j$
+  \item $n\in\mathbb{N}^+$ periods with index $i$
+\end{itemize}
+
+\item How to chose fraction vector $f\in\mathbb{R}^k$?
+\end{itemize}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Managing Portfolio Risks}
+
+Two main strands
+\begin{enumerate}
+\item Mean-Variance approach: Markowitz (1952),  Tobin (1958), Sharpe (1964) and Lintner (1965)
+\item Kelly growth-optimum approach: Kelly (1956), Breiman (1961) and Thorp (1971)
+\end{enumerate}
+
+\vspace{1cm}
+
+\BBI{Leo Breiman}
+
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\thispagestyle{empty}
+\frametitle{Outline}
+\begin{enumerate}
+  \item Motivation \quad \checkmark
+  \item Bernoulli - Kelly (1956)
+  \item Gaussian - Thorp (2006)
+  \item General i.i.d. - Breiman (1961)
+  \item Appendix
+\end{enumerate}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Bernoulli - Kelly (1956)}\label{sec:kelly}
+
+\frame{
+\frametitle{Arithmetic mean maximization}
+
+\begin{itemize}
+\item Consider $n$ favorable Bernoulli games with probability $\frac{1}{2}<p\leq1\ (q=1-p)$ and outcome $X=1\ (-1)$
+\item For $\operatorname{P}(X=1)=p=1$, investor bets everything, $f=1$
+\begin{equation}
+W_n=W_0 2^n
+\end{equation}
+
+\item Uncertainty - maximizing the expectation of wealth implies $f=1$
+\begin{equation}
+\operatorname{E}(W_n)=W_0+\sum^n_{i=1}(p-q)\operatorname{E}\left(f W_{n-1}\right),
+\end{equation}
+
+\item Leads to ruin asymptotically
+\begin{equation}
+\textcolor{blue}{\operatorname{P}\left(\left\{W_n\leq0\right\}\right)=\operatorname{P}\left\{\lim\limits_{n \rightarrow \infty}{(1-p^n)}\right\}\rightarrow 1}
+\end{equation}
+
+\end{itemize}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Minimizing risk of ruin}
+
+\begin{itemize}
+
+\item Alternative: minimize the probability of ruin
+\item For $f=0$
+\begin{equation}
+ \operatorname{P}\left(\left\{W_n\leq0\right\}\right)=0
+\end{equation}
+\item Minimum ruin strategy leads also to the minimization of the expected profits as no investment takes place
+\end{itemize}
+
+
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Geometric mean maximization}
+
+\begin{itemize}
+\item Gambler bets a fraction of his wealth with $m$ games won
+\begin{equation}
+W_n=W_0(1+f)^m(1-f)^{n-m}
+\end{equation}
+
+\item Exponential rate of growth per trial\\ (log of the geometric mean)
+\begin{align}
+G_n(f)&=\log\left(\frac{W_n}{W_0}\right)^{\frac{1}{n}}
+=\log\left\{(1+f)^\frac{m}{n}(1-f)^{\frac{n-m}{n}}\right\}\\
+&=\left(\frac{m}{n}\right)\log(1+f)+\left(\frac{n-m}{n}\right)\log(1-f)
+\end{align}
+
+\end{itemize}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Geometric mean maximization}
+
+\begin{itemize}
+
+\item By Borel's law of large numbers
+\begin{equation}
+\operatorname{E}\left\{G_n(f)\right\}=g(f)=p\cdot \log(1+f)+q\cdot \log(1-f)%=\operatorname{E}[\log(W)]
+\end{equation}
+
+\item Maximizing $g(f)$ w.r.t. $f$:
+\begin{align}
+g'(f)&=\left(\frac{p}{1+f}\right)-\left(\frac{q}{1-f}\right)=\left\{\frac{p-q-f}{(1+f)(1-f)}\right\}=0\\
+\prec \hspace{-0.4em} \succ
+f&=f^{\ast}=p-q,\quad p\geq q>0
+\end{align}
+
+\item Second derivative according to $f$
+\begin{equation}
+g''(f)=-\left\{\frac{p}{(1+f)^2}\right\}-\left\{\frac{q}{(1-f)^2}\right\}<0
+\end{equation}
+
+\end{itemize}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Closed form for Bernoulli trials}\label{fr:closedbernoulli}
+
+\begin{itemize}
+
+\item Growth optimal fraction, under Bernoulli trials:
+\begin{equation}
+\textcolor{blue}{f^\ast=p-q}
+\end{equation}
+\item Maximizes the expected value of the logarithm of capital at each trial
+\begin{align}\label{eq:gf}
+g(f^\ast)&=p \cdot \log(1+p-q) + q \cdot \log(1-p-q)\\
+&=p\cdot \log(p)+q\cdot \log(q)+\log(2)>0
+\end{align}
+\hyperlink{sec:information}{\beamergotobutton{A link to information theory}}
+\end{itemize}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Bernoulli example, $p=0.6$}
+
+\begin{itemize}
+\item Exponential rate of asset growth for binary channel with p=0.6
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.62\textwidth]{Fig/kelly_bernoulli}
+\caption{Bernoulli Exponential growth rate g(f)}
+\label{fig:Roll}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Bernoulli}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{Fig/kelly_bernoulli2}
+\caption{ Bernoulli - Exponential growth rate g(f,p)}
+\label{fig:Roll}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{Gaussian - Thorp (2006)}\label{sec:gaussian}
+
+\frame{
+\frametitle{Gaussian (One-dimensional)}
+
+\begin{itemize}
+  \item $X\sim F$ with $\operatorname{E}(X)=\mu$ and $\operatorname{Var}(X)=\sigma^2$
+  \item Return of the risk free asset $r>0$
+  \item Wealth given investment fractions and restriction $\sum_{j=1}^k f_j=1$
+\begin{align}
+W(f)&=W_0 \left\{1+(1-f)r+fX\right\}\\
+&=W_0\left\{1+r+f(X-r)\right\}
+\end{align}
+
+\end{itemize}
+
+}
+
+\frame{
+\frametitle{Gaussian (One-dimensional)}
+
+\begin{itemize}
+  \item Maximize
+\begin{align}
+g(f)&=\operatorname{E}\left\{\log W_n(f)\right\} %=\int \log W_n(f) d\operatorname{F}(x)\\
+&=\operatorname{E}\left\{G(f)\right\} =\operatorname{E}\log\left\{W_n(f)/W_0\right\}
+\end{align}
+
+  \item Wealth after $n$ periods
+\begin{align}
+  W_n(f)=W_0 \prod_{i=1}^n \left\{1+r+f(X_i-r)\right\}
+  %\frac{W_n(f)}{W_0}=\prod_{i=1}^n[1+(1-f)r+f X_i]
+\end{align}
+  \item Taylor expansion of
+\end{itemize}
+\begin{align}
+\operatorname{E}\left[\log\left\{\frac{W_n(f)}{W_0}\right\}\right] =\operatorname{E}\left[\sum_{i=1}^n\log\left\{1+r+f(X_i-r)\right\}\right]
+\end{align}
+}
+
+\frame{
+\frametitle{Gaussian (One-dimensional)}
+
+\begin{itemize}
+  \item Given $\log(1+x)=x-\frac{x^2}{2}+\cdots$
+  \begin{align}
+  \log\left\{1+r+f(X-r)\right\}&=r+f(X-r)-\frac{\left\{r+f(X-r)\right\}^2}{2}+\cdots\\
+  &\approx r+f(X-r)-\frac{X^2f^2}{2}
+  \end{align}
+  \item Taking sum and expectation
+  \begin{align}
+  %\sum_{i=1}^n \log\left\{1+r+f(X_i-r)\right\}&\approx r+f\left(\sum_{i=1}^n X_i-r\right)-\frac{f^2 \sum_{i=1}^n X_i^2}{2}\\
+  \operatorname{E}\left[\sum_{i=1}^n \log\left\{1+r+f(X_i-r)\right\}\right]&\approx r+f(\mu_n-r)-\frac{ \sigma_n^2 f^2}{2}
+  \end{align}
+  \item Myopia: taking $\sum_{i=1}^n X_i$ has no impact on the solution
+\end{itemize}
+
+}
+
+\frame{
+\frametitle{Gaussian (One-dimensional)}
+
+\begin{itemize}
+  \item Result of the Taylor expansion
+\begin{equation}
+g(f)=r+f(\mu-r)-\sigma^2f^2/2+{\mathcal O}(n^{-1/2}).
+\end{equation}
+
+  \item For $n\longrightarrow \infty$, ${\mathcal O}(n^{-1/2}) \longrightarrow 0$
+\begin{equation}
+g_\infty(f)=r+f(\mu-r)-\sigma^2f^2/2.
+\end{equation}
+
+  \item Differentiating $g(f)$ according to $f$
+\begin{equation}
+\frac{\partial g_\infty(f)}{\partial f}=\mu-r-\sigma^2f=0
+\prec \hspace{-0.4em} \succ
+ \textcolor{blue}{f^\ast=\frac{\mu-r}{\sigma^2}=\sigma^{-1} \text{MPR}}
+\end{equation}
+
+\item Betting the optimal fraction $f^\ast$ leads to growth rate
+\begin{equation}
+g_\infty(f^\ast)=\frac{(\mu-r)^2}{2\sigma^2}+r.
+\end{equation}
+
+\item $g_\infty(f)$ is parabolic around $f^\ast$ with range $0\leq f^\ast\leq 2f^\ast$
+
+\end{itemize}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Gaussian - $\mu=0.03,\ \sigma=0.15,\ r=0.01$}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.73\textwidth]{Fig/kelly_gaussian}
+\caption{Gaussian approximation - Exponential growth rate g(f)}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Gaussian (Multi-dimensional)}
+
+\begin{itemize}
+
+\item $X\sim \operatorname{N}(\mu,\Sigma)$ and risk free rate $r>0$
+  \begin{equation}
+  W_n(f)=W_0 \left\{1+r+f^\top(X-r)\right\}
+  \end{equation}
+
+\item Taking logarithm and expectations on both sides leads via Taylor series to
+   \begin{equation}
+   g(f)=\operatorname{E}\left\{ \log (1+r) + \frac{1}{1+r} (\mu-1r)^\top f -\frac{1}{2(1+r)^2} f^\top\Sigma f \right\}
+   \end{equation}
+
+\item From quadratic optimization (Härdle and Simar, 2015)
+    \begin{align}
+    \textcolor{blue}{f^\ast=\Sigma^{-1}(\mu-1r)}\\
+    g_\infty(f^\ast)=r+f^{\ast\top}\Sigma f^\ast/2
+    \end{align}
+\end{itemize}
+
+}
+
+\frame{
+\frametitle{Gaussian - $\mu=[0.03\ 0.08],\ \sigma=[0.15\ 0.15],\ \rho=0,\ r=0.01$}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{Fig/kelly_gaussian2}
+\caption{Gaussian approximation - Exponential growth rate g(f)}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{General i.i.d. - Breiman (1961)}\label{sec:breiman}
+
+\frame{
+\frametitle{General i.i.d.}
+
+\begin{itemize}
+\item Asymptotic dominance (in terms of wealth) of the Kelly strategy in a general i.i.d. setting in discrete time
+\end{itemize}
+
+\begin{figure}[!tbp]
+  \centering
+  \begin{minipage}[b]{0.3\textwidth}
+    \includegraphics[width=\textwidth]{Fig/buffett}
+    \caption{Warren Buffett}
+  \end{minipage}
+  \hspace{1cm}
+  \begin{minipage}[b]{0.5\textwidth}
+    \includegraphics[width=\textwidth]{Fig/Kelly_Bernoulli_GUI2}
+    \caption{Matlab GUI}
+  \end{minipage}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{General i.i.d.}
+
+\begin{itemize}
+
+\item Investment strategy
+$\Lambda=\begin{bmatrix}
+f_{i,j} & \cdots & f_{n,j} \\
+\vdots & \ddots & \vdots \\
+f_{i,k} & \cdots & f_{n,k}
+\end{bmatrix}=\left[f_i \cdots f_n\right]$
+
+\begin{itemize}
+  \item investment fractions $f_i$ from time $i$ to $n\in\mathbb{N}^+$
+  \item opportunities $j$ to $k\in\mathbb{N}^+$
+\end{itemize}
+
+\item Security price vector $p_i=$
+$\begin{bmatrix}
+p_{i,j} \\
+\vdots  \\
+p_{i,k}
+\end{bmatrix}$
+\item Return per unit invested $x_i=$
+$\begin{bmatrix}
+\frac{p_{i,j}}{p_{i-1,j}} \\
+\vdots  \\
+\frac{p_{i,k}}{p_{i-1,k}}
+\end{bmatrix}$. \\
+
+\end{itemize}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Discrete i.i.d. setting}
+
+\begin{itemize}
+
+\item Wealth of the investor in period $n$
+\begin{equation}
+W_n(f_n)=W_{n-1}(f_{n-1})\left\{f_n^\top x_n\right\}
+\end{equation}
+\item $W_n(f_n)$ increases exponentially
+%\item Favorable game: $\lim\limits_{n \rightarrow \infty}{W_n}\rightarrow\infty$
+\item Log-optimal fraction through growth rate maximization at each trial
+\begin{equation}
+f^\ast=\underset{f\in\mathbb{R}^k}{\operatorname{argmax}}\operatorname{E}\left\{\log(W_n)\right\}
+\end{equation}
+\end{itemize}
+
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\frame{
+\frametitle{Asymptotic outperformance}
+
+\begin{theorem}
+\begin{itemize}
+  \item Myopic log-optimal strategy $\Lambda^\ast=[f^\ast\ \cdots\ f^\ast]$
+  \item Significantly different strategy $\Lambda$
+  \begin{equation}\label{eq:sigdiff}
+  \operatorname{E}\left\{\log W_n(\Lambda^\ast)\right\} - \operatorname{E}\left\{\log W_n(\Lambda)\right\}\longrightarrow \infty,
+  \end{equation}
+  \item Kelly investor dominates asymptotically
+  \begin{equation}
+  \textcolor{blue}{\lim\limits_{n \rightarrow \infty}{\frac{W_n(\Lambda^\ast)}{W_n(\Lambda)}} \stackrel{a.s.}{\longrightarrow}\infty}
+  \end{equation}
+\end{itemize}
+
+\end{theorem}
+
+\BBI{Leo Breiman}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Minimize time to reach goal $g$}
+\begin{theorem}
+\begin{itemize}
+\item Let $N(g)$ be the smallest $n$, such that $W_i\geq g,\ g>0$
+\item If equation (\ref{eq:sigdiff}) holds,
+\begin{align}
+\exists \alpha\geq 0\ \rotatebox[origin=c]{90}{$\models$}\ \Lambda,\ g
+\end{align}
+such that
+\begin{equation}
+\operatorname{E}\left\{N^\ast(g)\right\}-\operatorname{E}\left\{N(g)\right\}\leq \alpha,
+\end{equation}
+\item \rotatebox[origin=c]{90}{$\models$} - independent of
+\item $\Lambda^\ast$ asymptotically minimizes the time to reach goal $g$
+\end{itemize}
+\end{theorem}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Time invariance}
+
+\begin{theorem}
+\begin{itemize}
+  \item Given a fixed set of opportunities the strategy is
+  \begin{itemize}
+    \item fixed fraction
+    \item independent of the number of trials $n$
+  \end{itemize}
+\end{itemize}
+
+\begin{equation}
+\Lambda^\ast=[f_1^\ast \cdots f_n^\ast],\ f_1^\ast = \cdots = f_n^\ast
+\end{equation}
+
+\end{theorem}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Bernoulli revisited}
+
+%\begin{itemize}
+%\item For the repeated Bernoulli games of Kelly (1956)
+%\end{itemize}
+
+\begin{theorem}
+\begin{itemize}
+  \item Two investors with equal initial endowment, investment fractions $f_1$ and $f_2$
+  \item For exponential growth rates
+  \begin{equation}
+  G_n(f_1)>G_n(f_2)
+  \end{equation}
+
+  \item the Kelly bet dominates asymptotically
+\begin{equation}
+\lim_{n\rightarrow\infty} \frac{W_n(f_1)}{W_n(f_2)} \stackrel{a.s.}{\longrightarrow}\infty
+\end{equation}
+\end{itemize}
+\end{theorem}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\frame{
+\frametitle{Bernoulli revisited}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+\begin{itemize}
+
+\item Difference in exponential growth rates $G_n(f)=\log\left\{\frac{W_n(f)}{W_0}\right\}^{\frac{1}{n}}$
+\begin{equation}
+\log\left\{\frac{W_n(f_1)}{W_0}\right\}^{\frac{1}{n}}- \log\left\{\frac{W_n(f_2)}{W_0}\right\}^{\frac{1}{n}}= \log\left\{\frac{W_n(f_1)}{W_n(f_2)}\right\}^{\frac{1}{n}}
+\end{equation}
+
+\item by Borel strong law of large numbers
+\begin{equation}
+\operatorname{P}\left[\lim_{n\rightarrow\infty}\log\left\{\frac{W_n(f_1)}{W_n(f_2)}\right\}^{\frac{1}{n}}\right]>0 \stackrel{a.s.}{\longrightarrow}1.
+\end{equation}
+
+\end{itemize}
+\end{proof}
+
+
+
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\frame{
+\frametitle{Bernoulli revisited}
+
+\begin{proof}
+\begin{itemize}
+
+\item For $\omega\in\Omega$, there exists $N(\omega)$ such that for $n\geq N(\omega)$,
+\begin{align}
+W_0\exp\left\{n G(f_1)\right\}&>W_0\exp\left\{n G(f_2)\right\}\\
+W_n(f_1)&>W_n(f_2)
+\end{align}
+\item Asymptotically
+\begin{align}
+\lim_{n\rightarrow\infty}\frac{W_n(f_1)}{W_n(f_2)}\stackrel{a.s.}{\longrightarrow}\infty
+\end{align}
+
+\end{itemize}
+\end{proof}
+
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Utility functions - Thorp (1971)}\label{sec:thorp71}
+
+\frame{
+\frametitle{Utility functions}
+
+\begin{itemize}
+\item Three types of utility theories: Thorp (1971)
+\begin{itemize}
+\item Descriptive utility - empirical data and mathematical fitting
+\item Predictive utility - derives utility functions out of hypotheses
+\item Normative utility - describe the behavior to achieve a certain goal
+\end{itemize}
+\item The logarithmic utility function is used in a normative way
+\end{itemize}
+
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\frame{
+%\frametitle{A Kelly Approximation}
+%
+%\begin{itemize}
+%\item Under normality, the Kelly portfolio is one portfolio on the Markowitz frontier:
+%\begin{equation}
+%\log W=\log (1+R)=\log (1+\operatorname{E}W-\operatorname{E}W+R)
+%\end{equation}
+%\item Taylor expansion around $(1+\operatorname{E}W)$:
+%\begin{equation}
+%\log W=\frac{R-\operatorname{E}W}{1+\operatorname{E}W}-\frac{(R-\operatorname{E}W)^2}{2(1+\operatorname{E}W)^2}+\cdots
+%\end{equation}
+%\item Approximative Kelly portfolio
+%\begin{equation}
+%\operatorname{E}\log W=\log \left\{1+\operatorname{E}(W)\right\}-\frac{\sigma^2(W)}{2(1+\operatorname{E}W)^2}
+%\end{equation}
+%
+%\item Approximation breaks down for skewed distributions and also uniform examples
+%
+%\end{itemize}
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Conclusion}
+
+\begin{itemize}
+%\item There is no generally accepted method to predict security prices in order to gain an edge
+\item Comparison of risk management theories
+\begin{itemize}
+\item Markowitz-approach
+\begin{itemize}
+  \item arithmetic mean-variance efficient
+  \item maximizing single period returns
+  \item rests on two moments
+\end{itemize}
+\item Kelly-approach
+\begin{itemize}
+  \item geometric mean-variance efficient
+  \item maximize geometric rate of multi-period returns
+  \item utilizes the whole distribution
+\end{itemize}
+\end{itemize}
+\end{itemize}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Information theory}\label{sec:information}
+
+\frame{
+\frametitle{Information}
+
+\hyperlink{fr:closedbernoulli}{\beamergotobutton{Closed form for Bernoulli trials}}
+
+\begin{itemize}
+  \item Self-information (uncertainty) of outcome $x$
+    \begin{align}
+    i(x)&=-\log\operatorname{P}(x)=\log\frac{1}{\operatorname{P}(x)}\\
+    i(x)&=0,\ \text{for} \operatorname{P}(x)=1\\
+    i(x)&>1,\ \text{for} \operatorname{P}(x)<1
+    \end{align}
+
+%    \item Information of outcome $x$ given $y$
+%    \begin{align*}
+%    i(x;y)&=\log\left[\frac{\operatorname{P}(x\mid y)}{\operatorname{P}(y)}\right]\\
+%    &=-\log \operatorname{P}(x) - \left[- \log \operatorname{P}(x\mid y)\right]
+%    \end{align*}
+
+  \item Example: For a fair coin, the change of $\operatorname{P}\left(x=\left\{\text{tail}\right\}\right)=0.5$
+    \begin{equation*}
+    i(x)=-\log_2(1/0.5)= 1\ \text{bit}
+    \end{equation*}
+
+
+\end{itemize}
+
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Information}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.70\textwidth]{Fig/self-information}
+\caption{Self information of an outcome given probability p}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Entropy}
+
+\begin{itemize}
+  \item Entropy as expectation of self-informations (average uncertainty), given outcomes $X=\left\{X_1,\ldots,X_n\right\}$
+    \begin{align}
+    \operatorname{H}(X)&=\operatorname{E}\left\{ I(X)\right\} = -\operatorname{E}\left\{\log\operatorname{P}(X)\right\}\\
+    &=-\sum_{x} \operatorname{P}(x) \log_2\operatorname{P}(x)\geq 0
+    \end{align}
+  \item For two outcomes and $p=q=0.5$
+    \begin{align*}
+    H(X)&=-\left(p \log_2 p + q \log_2 q\right)\\
+  &=-\left(1/2 \log_2 1/2 + 1/2 \log_2 1/2\right)= 1\ \text{bit}
+  \end{align*}
+\end{itemize}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Entropy}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.70\textwidth]{Fig/entropy}
+\caption{Entropy for two outcomes given probability p (1-p)}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Entropy}
+
+\begin{itemize}
+\item Joint entropy
+\begin{align}
+H(X,Y)&=-\operatorname{E}\left\{ \log \operatorname{P}(X,Y)\right\}\\
+&=-\sum_{x,y} \operatorname{P}(x,y) \log \operatorname{P}(x,y)
+\end{align}
+\item Conditional entropy
+\begin{align}
+H(X\mid Y)&=-\operatorname{E}\left\{ \log \operatorname{P}(X\mid Y)\right\}\\
+&=-\sum_{x,y} \operatorname{P}(x\mid y) \log \operatorname{P}(x\mid y)
+\end{align}
+\end{itemize}
+
+}
+
+\frame{
+\frametitle{Noisy binary channel}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.70\textwidth]{Fig/binary_channel}
+\caption{Noisy binary channel}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Mutual information}
+
+\begin{itemize}
+  \item Mutual information
+  \begin{align}
+  I(X;Y)&=\operatorname{H}(X)-\operatorname{H}(X\mid Y)\\
+  &=\operatorname{E}\left\{\log \frac{\operatorname{P}(X\mid Y)}{\operatorname{P}(X)}\right\}
+  \end{align}
+  \item For the binary symmetric channel
+  \begin{align}
+  I(X;Y)&=\sum_x \sum_y \operatorname{P}(x,y)\log \frac{\operatorname{P}(x,y)}{\operatorname{P}(x)\operatorname{P}(y)}\\
+  &=q\log(2q)+p\log(2p)\\
+  &=p\log p + q \log q + \log(2)
+  \end{align}
+  \end{itemize}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\frame{
+\frametitle{Mutual information}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.70\textwidth]{Fig/mutual}
+\caption{Mutual Information for a binary channel}
+\end{figure}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{Mutual information}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.70\textwidth]{Fig/mutual2}
+\caption{Relation of Entropy and Mutual Information}
+\end{figure}
+
+}
+
+\frame{
+\frametitle{A link to information theory}
+
+\begin{itemize}
+
+\item $I(X;Y)$ - mutual information
+\begin{itemize}
+\item highest possible rate of information transmission in the presented channel
+\item also called the channel's information carrying capacity or rate of transmission
+\end{itemize}
+\item Equivalence to equation (\ref{eq:gf})
+\begin{equation}
+\textcolor{blue}{I(X;Y)=g(f^\ast)}
+\end{equation}
+\end{itemize}
+
+\hyperlink{fr:closedbernoulli}{\beamergotobutton{Closed form for Bernoulli trials}}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{A link to estimation theory}
+
+\begin{itemize}
+  \item Relative entropy or Kullback-Leibler divergence
+    \begin{align}
+    D\left(\operatorname{P}(x)\mid\mid \operatorname{Q}(x)\right)&=-\operatorname{E}\left\{\log \frac{\operatorname{P}(x)}{\operatorname{Q}(x)}\right\}\\
+    &=\sum_x \operatorname{P}(x) \log \frac{\operatorname{P}(x)}{\operatorname{Q}(x)}\geq 0
+    \end{align}
+    \item Relation to mutual information
+    \begin{equation}
+    I(X;Y)=D\left\{\operatorname{P}(x,y)\mid\mid \operatorname{P}(x)\operatorname{P}(y)\right\}
+    \end{equation}
+\end{itemize}
+
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame[plain]{% create the titleslide, layout controlled in metricsbeamer
+	\titlepage
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\section{References}
+
+\frame{
+\frametitle{For Further Reading}
+\begin{thebibliography}{aaaaaaaaaaaaaaaaa}
+\beamertemplatearticlebibitems
+\bibitem{Kelly:1956}
+J. Kelly
+\newblock{\em A new interpretation of information rate}
+\newblock Bell System Technology Journal, 35, 1956
+\beamertemplatearticlebibitems
+\bibitem{Breiman:1961}
+L. Breiman
+\newblock{\em Optimal gambling system for favorable games}
+\newblock Proceedings of the 4th Berkeley Symposium on Mathematics, Statistics and Probability, 1, 1961
+\beamertemplatearticlebibitems
+\bibitem{Thorp:1971}
+E. O. Thorp
+\newblock{\em Portfolio choice and the Kelly criterion}
+\newblock Proceedings of the Business and Economics Section of the American Statistical Association, 1971
+\end{thebibliography}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\frame{
+\frametitle{For Further Reading}
+\begin{thebibliography}{aaaaaaaaaaaaaaaaa}
+\beamertemplatearticlebibitems
+\bibitem{Roll:1973}
+R. Roll
+\newblock{\em Evidence on the growth optimum model}
+\newblock The Journal of Finance, 1973
+\beamertemplatearticlebibitems
+\bibitem{mzb:1992}
+L. C. MacLean, W. T. Ziemba and G. Blazenko
+\newblock{\em Growth versus Security in Dynamic Investment Analysis}
+\newblock Management Science, 38(11), 1992
+\beamertemplatearticlebibitems
+\bibitem{Thorp:2006}
+E. O. Thorp
+\newblock{\em The Kelly criterion in Blackjack, Sports betting and the Stock Market}
+\newblock Handbook of Asset and Liability Management, 2006
+
+\end{thebibliography}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
+
